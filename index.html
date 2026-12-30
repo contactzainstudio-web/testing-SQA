@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>ShopKart.pk — Buggy Website for SQA Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172033;--muted:#667085;--line:#e4e7ec;--indigo:#4338ca;--indigo2:#312e81;--amber:#f59e0b;--red:#dc2626;--green:#067647;--bg:#f6f7fb;--card:#fff}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;min-height:40px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.practice-bar{background:#111827;color:#fff;padding:12px 0}
+.practice-inner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.practice-bar b{font-size:15px}
+.practice-bar p{margin:2px 0 0;color:#cbd5e1;font-size:13px;line-height:1.45;max-width:720px}
+.practice-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:800;background:var(--indigo);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:hover{background:var(--indigo2)}
+.btn.amber{background:var(--amber);color:#451a03}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.dark{background:#111827}
+.btn.small{padding:8px 12px;min-height:38px;font-size:14px}
+header.site{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;gap:18px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:900;letter-spacing:-.04em;color:var(--indigo2);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--amber)}
+nav.main{display:flex;gap:4px;flex-wrap:wrap}
+nav.main a,nav.main button{border:0;background:none;padding:10px 11px;font-weight:800;color:#344054;text-decoration:none;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+nav.main a:hover,nav.main button:hover{background:#eef2ff;color:var(--indigo)}
+.header-tools{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.icon-btn{position:relative;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;font-weight:800}
+.badge-count{position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 5px}
+.hero{background:linear-gradient(120deg,#312e81,#4338ca 58%,#7c3aed);color:#fff;padding:42px 0 38px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.02;letter-spacing:-.04em;margin:0 0 14px}
+.hero p{color:#e0e7ff;line-height:1.65;margin:0 0 20px;max-width:650px}
+.low-contrast{color:#fef3c7;background:#fffbeb;display:inline-block;padding:5px 9px;border-radius:6px;font-size:12px;font-weight:700;margin-top:14px}
+.hero-card{background:#fff;color:var(--ink);border-radius:20px;padding:22px;box-shadow:0 24px 50px rgba(0,0,0,.22)}
+.hero-card h3{margin:0 0 8px}
+.hero-card ul{margin:0;padding-left:19px;color:var(--muted);line-height:1.8;font-size:14px}
+.section{padding:34px 0}
+.section-head{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+h2{font-size:30px;letter-spacing:-.03em;margin:0}
+.sub{color:var(--muted);margin:6px 0 0;line-height:1.55}
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:10px;margin-bottom:18px}
+.field label{display:block;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#475467;margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid #cfd4dc;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);min-height:44px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid #c7d2fe;border-color:var(--indigo)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.thumb{height:168px;display:grid;place-items:center;position:relative}
+.thumb svg{width:76px;height:76px}
+.sale-badge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-weight:900;font-size:12px;padding:6px 9px;border-radius:999px;z-index:2}
+.sale-badge.overlap{top:auto;bottom:8px;left:12px;padding:9px 14px;font-size:14px}
+.heart{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;color:#98a2b3;display:grid;place-items:center;z-index:2}
+.heart.active{color:var(--red)}
+.broken{height:100%;width:100%;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(45deg,#f2f4f7,#f2f4f7 10px,#eaecf0 10px,#eaecf0 20px);color:#667085;font-weight:800;padding:20px}
+.p-body{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.p-cat{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo)}
+.p-name{font-weight:900;font-size:17px;line-height:1.3;background:none;border:0;text-align:left;padding:0;min-height:36px;color:var(--ink)}
+.stars{color:#f59e0b;letter-spacing:2px;font-size:15px}
+.stars span{color:var(--muted);letter-spacing:0;font-size:13px;font-weight:700}
+.price-row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.price{font-size:21px;font-weight:900}
+.was{color:#98a2b3;text-decoration:line-through;font-size:14px}
+.stock{font-size:13px;font-weight:800;color:var(--green)}
+.stock.out{color:var(--red)}
+.p-actions{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.p-actions .btn{flex:1}
+.btn.clipped{max-width:92px;overflow:hidden;white-space:nowrap;text-overflow:clip;flex:none!important}
+.empty{background:#fff;border:1px dashed #cfd4dc;border-radius:16px;padding:34px;text-align:center;color:var(--muted);grid-column:1/-1}
+.pagination{display:flex;gap:8px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.page-btn{min-width:44px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-weight:900}
+.page-btn.active{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.panel h3{margin:0 0 6px;font-size:21px}
+.panel .hint{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 16px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .full{grid-column:1/-1}
+.msg{display:none;margin-top:14px;border-radius:12px;padding:13px 14px;line-height:1.55;font-weight:700;font-size:14px}
+.msg.show{display:block}
+.msg.success{background:#ecfdf3;color:#05603a;border:1px solid #a6f4c5}
+.msg.error{background:#fef3f2;color:#912018;border:1px solid #fecdca}
+.msg.info{background:#eff8ff;color:#175cd3;border:1px solid #b2ddff}
+.cart-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:7px}
+.qty button{width:38px;height:38px;border-radius:9px;border:1px solid var(--line);background:#fff;font-weight:900;font-size:18px}
+.qty b{min-width:28px;text-align:center}
+.remove{background:none;border:0;color:var(--red);font-weight:900;padding:9px}
+.totals{margin-top:16px;background:#f9fafb;border-radius:14px;padding:16px}
+.totals div{display:flex;justify-content:space-between;gap:14px;padding:6px 0;color:#344054}
+.totals .grand{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-size:19px;font-weight:900;color:var(--ink)}
+.coupon{display:flex;gap:8px;margin-top:14px}
+.coupon input{flex:1}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.feature b{display:block;margin-bottom:6px}
+.feature p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+footer{background:#111827;color:#d0d5dd;padding:34px 0 44px;margin-top:10px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h4{color:#fff;margin:0 0 12px}
+footer a,footer button.linklike{display:block;color:#d0d5dd;text-decoration:none;background:none;border:0;padding:7px 0;text-align:left;min-height:36px}
+.tiny{font-size:8px;color:#667085;line-height:1.5}
+.modal-back{position:fixed;inset:0;background:rgba(17,24,39,.62);z-index:80;display:none;place-items:center;padding:18px}
+.modal-back.show{display:grid}
+.modal{background:#fff;border-radius:20px;max-width:560px;width:100%;padding:26px;max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 10px;font-size:25px}
+.modal p{color:var(--muted);line-height:1.65}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#111827;color:#fff;padding:13px 18px;border-radius:12px;font-weight:800;z-index:90;transition:.25s;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.toast.show{transform:translate(-50%,0)}
+.answer{display:none;background:#fff7ed;border-top:4px solid var(--amber);padding:36px 0}
+.answer.show{display:block}
+.bug-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.bug{background:#fff;border:1px solid #fed7aa;border-radius:14px;padding:16px}
+.bug-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+.bug-id{font-family:"JetBrains Mono",monospace;font-weight:700;color:#9a3412;font-size:13px}
+.sev{font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 8px}
+.sev.critical{background:#fef3f2;color:#b42318}.sev.high{background:#fff6ed;color:#b54708}.sev.medium{background:#fffaeb;color:#b54708}.sev.low{background:#ecfdf3;color:#067647}
+.bug h4{margin:0 0 7px;font-size:16px}
+.bug p{margin:5px 0;color:#475467;font-size:14px;line-height:1.55}
+.bug p b{color:var(--ink)}
+.template{background:#111827;color:#e5e7eb;border-radius:16px;padding:20px;white-space:pre-wrap;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.7;overflow:auto}
+.checklist{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.check{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.check b{display:block;margin-bottom:7px}.check p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.toolbar{grid-template-columns:1fr 1fr}.hero-grid,.two{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}.bug-list{grid-template-columns:1fr}.checklist{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.toolbar,.form-grid{grid-template-columns:1fr}.features{grid-template-columns:1fr}.header-tools{margin-left:0}.cart-row{grid-template-columns:1fr auto}.cart-row .remove{grid-column:1/-1;text-align:left;padding-left:0}.footer-grid{grid-template-columns:1fr}.hero{padding:30px 0}.practice-actions .btn{flex:1}}
+</style>
+</head>
+<body>
+
+<div class="practice-bar">
+  <div class="wrap practice-inner">
+    <div>
+      <b>SQA Practice Website — jaan boojh kar bugs rakhe gaye hain</b>
+      <p>Pehle khud test karo: search, cart, login, checkout sab try karo aur bugs note karo. Phir neeche Answer Key khol kar apni bug report se match kar lo.</p>
+    </div>
+    <div class="practice-actions">
+      <button class="btn amber small" id="toggleAnswer" type="button">Bug List / Answer Key</button>
+      <a class="btn ghost small" href="#report-format">Bug Report Format</a>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">Shop<span>Kart</span>.pk</a>
+    <nav class="main" aria-label="Main">
+      <a href="#shop">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#contact">Deals</a>
+      <button type="button" data-404="About Us">About Us</button>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn" type="button" id="wishlistBtn">♡ Wishlist <span class="badge-count" id="wishCount">0</span></button>
+      <a class="icon-btn" href="#cart" style="text-decoration:none">Cart <span class="badge-count" id="cartBadge">0</span></a>
+      <a class="btn small" href="#account">Login</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Welcom to ShopKart — Pakistan ka best online store!</h1>
+      <p>Electronics, accessories aur gadgets par zabardast deals. Rs 5,000 se zyada ke order par <b>FREE delivry</b> aur 7 din ki money-back guarentee.</p>
+      <a class="btn amber" href="#shop">Shop Now</a>
+      <br><span class="low-contrast">Special offer: coupon SAVE10 use karo aur extra discount pao</span>
+    </div>
+    <div class="hero-card">
+      <h3>Student ke liye testing checklist</h3>
+      <ul>
+        <li>Search aur sorting test karo</li>
+        <li>Cart mein add / remove / quantity badlo</li>
+        <li>Coupon baar baar apply karo</li>
+        <li>Khali form submit karke dekho</li>
+        <li>Har price aur date ghaur se parho</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2>Featured Products</h2><p class="sub">Try karo: search mein <b>headphones</b> likho, phir <b>Headphones</b> likho. Farq note karo.</p></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="field"><label for="search">Search products</label><input id="search" type="search" placeholder="Search here..."></div>
+      <div class="field"><label for="category">Category</label>
+        <select id="category"><option value="all">All Categories</option><option value="Audio">Audio</option><option value="Wearables">Wearables</option><option value="Accessories">Accessories</option><option value="Gaming">Gaming</option></select>
+      </div>
+      <div class="field"><label for="sort">Sort by</label>
+        <select id="sort"><option value="featured">Featured</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="name-az">Name: A to Z</option></select>
+      </div>
+      <div class="field"><label>&nbsp;</label><button class="btn ghost" id="stockToggle" type="button" aria-pressed="false">In Stock Only: OFF</button></div>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+    <div class="pagination" aria-label="Pagination">
+      <button class="page-btn active" data-page="1" type="button">1</button>
+      <button class="page-btn" data-page="2" type="button">2</button>
+      <button class="page-btn" id="nextPage" type="button">Next →</button>
+    </div>
+    <p class="sub" style="text-align:center" id="pageInfo">Page 1 of 2</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="features">
+    <div class="feature"><b>Fast Delivry</b><p>Karachi mein 24 ghantay, baaki Pakistan mein 2–3 din mein delivery.</p></div>
+    <div class="feature"><b>Cash on Delivery</b><p>Product milne par payment karo, koi advance nahi.</p></div>
+    <div class="feature"><b>7-Day Guarentee</b><p>Pasand na aye to 7 din mein asaan return.</p></div>
+    <div class="feature"><b>24/7 Suport</b><p>Hamari team har waqt aap ki madad ke liye hazir hai.</p></div>
+  </div>
+</section>
+
+<section class="section" id="account">
+  <div class="wrap">
+    <div class="section-head"><div><h2>Account</h2><p class="sub">Login aur signup dono forms ko khali, ghalat aur sahi data se test karo.</p></div></div>
+    <div class="two">
+      <form class="panel" id="loginForm" novalidate>
+        <h3>Login</h3><p class="hint">Apne account mein login karein.</p>
+        <div class="form-grid">
+          <div class="field full"><label for="loginEmail">Email</label><input id="loginEmail" type="text" placeholder="you@example.com" autocomplete="off"></div>
+          <div class="field full"><label for="loginPass">Password</label><input id="loginPass" type="text" placeholder="Enter password" autocomplete="off"></div>
+        </div>
+        <button class="btn" style="margin-top:16px;width:100%" type="submit">Login</button>
+        <div class="msg" id="loginMsg" role="status"></div>
+      </form>
+
+      <form class="panel" id="signupForm" novalidate>
+        <h3>Create Account</h3><p class="hint">Naya account banayein. Age, phone aur confirm password bhi test karein.</p>
+        <div class="form-grid">
+          <div class="field"><label for="suName">Full Name</label><input id="suName" type="text" placeholder="Your name"></div>
+          <div class="field"><label for="suEmail">Email</label><input id="suEmail" type="text" placeholder="you@example.com"></div>
+          <div class="field"><label for="suPhone">Phone Number</label><input id="suPhone" type="text" placeholder="03xx-xxxxxxx"></div>
+          <div class="field"><label for="suAge">Age</label><input id="suAge" type="number" placeholder="e.g. 22"></div>
+          <div class="field"><label for="suPass">Password</label><input id="suPass" type="text" placeholder="Password"></div>
+          <div class="field"><label for="suConfirm">Confirm Password</label><input id="suConfirm" type="text" placeholder="Repeat password"></div>
+        </div>
+        <button class="btn" style="margin-top:16px;width:100%" type="submit">Sign Up</button>
+        <div class="msg" id="signupMsg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cart" style="padding-top:6px">
+  <div class="wrap">
+    <div class="section-head"><div><h2>Cart &amp; Checkout</h2><p class="sub">Quantity minus karke negative karo, coupon baar baar lagao, aur khali cart par order place karke dekho.</p></div></div>
+    <div class="two">
+      <div class="panel">
+        <h3>Your Cart</h3>
+        <p class="hint">Rs 5,000 se zyada par FREE delivery (banner ke mutabiq).</p>
+        <div id="cartItems"><p class="sub">Your cart is empty.</p></div>
+        <div class="coupon">
+          <input id="coupon" type="text" placeholder="Coupon code (try SAVE10)" aria-label="Coupon code">
+          <button class="btn ghost" id="applyCoupon" type="button">Apply</button>
+        </div>
+        <div class="msg" id="couponMsg" role="status"></div>
+        <div class="totals">
+          <div><span>Subtotal</span><b id="subTotal">Rs 0</b></div>
+          <div><span>Discount</span><b id="discountTotal">- Rs 0</b></div>
+          <div><span>Delivery</span><b id="deliveryTotal">Rs 0</b></div>
+          <div class="grand"><span>Total</span><span id="grandTotal">Rs 0</span></div>
+        </div>
+      </div>
+
+      <form class="panel" id="checkoutForm" novalidate>
+        <h3>Checkout</h3>
+        <p class="hint">Card number mein letters aur purani expiry date bhi try karo.</p>
+        <div class="form-grid">
+          <div class="field"><label for="coName">Full Name</label><input id="coName" type="text" placeholder="Your name"></div>
+          <div class="field"><label for="coPhone">Phone</label><input id="coPhone" type="text" placeholder="03xx-xxxxxxx"></div>
+          <div class="field full"><label for="coAddress">Address</label><input id="coAddress" type="text" placeholder="House, street, city"></div>
+          <div class="field full"><label for="coCard">Card Number</label><input id="coCard" type="text" placeholder="1234 5678 9012 3456"></div>
+          <div class="field"><label for="coExpiry">Expiry (MM/YY)</label><input id="coExpiry" type="text" placeholder="12/28"></div>
+          <div class="field"><label for="coCvv">CVV</label><input id="coCvv" type="text" placeholder="123"></div>
+        </div>
+        <button class="btn amber" style="margin-top:16px;width:100%" type="submit">Place Order</button>
+        <div class="msg" id="orderMsg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact" style="padding-top:6px">
+  <div class="wrap two">
+    <form class="panel" id="contactForm" novalidate>
+      <h3>Contact Us</h3><p class="hint">Khali form bhi submit karke dekho.</p>
+      <div class="form-grid">
+        <div class="field"><label for="ctName">Name</label><input id="ctName" type="text" placeholder="Your name"></div>
+        <div class="field"><label for="ctEmail">Email</label><input id="ctEmail" type="text" placeholder="you@example.com"></div>
+        <div class="field full"><label for="ctMsg">Message</label><textarea id="ctMsg" placeholder="Write your message..."></textarea></div>
+      </div>
+      <button class="btn" style="margin-top:14px" type="submit">Send Message</button>
+      <div class="msg" id="contactMsg" role="status"></div>
+    </form>
+    <div class="panel" id="report-format">
+      <h3>Bug Report Format</h3>
+      <p class="hint">Har bug ko is format mein likho — yehi SQA assignment mein chahiye hota hai. Copy karke apni file mein paste kar lo.</p>
+      <div class="template" id="templateText">Bug ID: BUG-01
+Title: [Short summary]
+Module: [Login / Cart / Checkout...]
+Severity: Critical / High / Medium / Low
+Priority: High / Medium / Low
+Environment: Chrome, Windows / Android
+Steps to Reproduce:
+  1. ...
+  2. ...
+  3. ...
+Expected Result: ...
+Actual Result: ...
+Screenshot: [Attach]</div>
+      <button class="btn dark" id="copyTemplate" type="button" style="margin-top:14px">Copy Format</button>
+      <div class="msg" id="copyMsg" role="status"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="checklist">
+      <div class="check"><b>1. Explore karo</b><p>Har button, link aur form try karo. Sahi data ke saath ghalat data bhi do — khali fields, negative numbers, purani dates.</p></div>
+      <div class="check"><b>2. Bug note karo</b><p>Jo bhi expected se alag ho, us ke steps likh lo taake bug dobara reproduce ho sake. Screenshot lazmi lo.</p></div>
+      <div class="check"><b>3. Report likho</b><p>Upar wale format mein har bug alag likho, severity do, phir Answer Key se match karke dekho kitne bugs mile.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="answer" id="answerKey">
+  <div class="wrap">
+    <h2>Answer Key — 30 Intentional Bugs</h2>
+    <p class="sub">Ye list sirf report likhne mein madad ke liye hai. Pehle khud dhoondo, phir yahan se verify karo. Har bug ke steps, expected aur actual result diye gaye hain.</p>
+    <div class="bug-list" id="bugList"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <h4>ShopKart.pk</h4>
+      <p style="line-height:1.65;margin:0 0 10px">Pakistan ka trusted online store — electronics aur accessories behtareen prices par.</p>
+      <p class="tiny">Terms apply. Prices may change without notice. ShopKart is not responsible for any delay, damage, wrong item, wrong price, or any other issue whatsoever under any circumstances at any time.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <button class="linklike" type="button" data-404="About Us">About Us</button>
+      <button class="linklike" type="button" data-404="Privacy Policy">Privacy Policy</button>
+      <a href="#terms-page">Terms &amp; Conditions</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <h4>Customer Care</h4>
+      <a href="#cart">Track Order</a>
+      <a href="#account">My Account</a>
+      <p style="margin:10px 0 0;line-height:1.6">Estimated delivery: <b style="color:#fff">Yesterday</b></p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:24px;border-top:1px solid #1f2937;padding-top:16px;font-size:14px">© 2020 ShopKart.pk — All rights reserved.</div>
+</footer>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 id="modalTitle">Product</h3>
+    <div id="modalBody"></div>
+    <button class="btn" id="modalClose" type="button" style="margin-top:16px">Close</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var products=[
+ {id:1,name:"Wireless Headphones",cat:"Audio",price:4999,was:7999,badge:"50% OFF",rating:"4.5",stars:"★★★★★",stock:true,color:"#eef2ff",icon:"headphone"},
+ {id:2,name:"Smart Watch Series 5",cat:"Wearables",price:8499,was:10999,badge:"SALE",rating:"2.3",stars:"★★★★★",stock:true,color:"#fff7ed",icon:"watch",overlap:true},
+ {id:3,name:"Bluetooth Speaker",cat:"Audio",price:3299,was:4599,badge:"28% OFF",rating:"4.1",stars:"★★★★☆",stock:false,color:"#ecfdf5",icon:"speaker"},
+ {id:4,name:"Phone Case Cover",cat:"Accessories",price:999,was:1499,badge:"33% OFF",rating:"3.9",stars:"★★★★☆",stock:true,color:"#fdf2f8",icon:"phone",detailPrice:1499},
+ {id:5,name:"Laptop Bag",cat:"Accessories",price:45,was:60,badge:"25% OFF",rating:"4.7",stars:"★★★★★",stock:true,color:"#eff8ff",icon:"bag",currency:"$"},
+ {id:6,name:"Gaming Mouse RGB",cat:"Gaming",price:2799,was:3999,badge:"30% OFF",rating:"4.4",stars:"★★★★☆",stock:true,color:"#f5f3ff",icon:"broken"},
+ {id:7,name:"USB-C Fast Cable",cat:"Accessories",price:499,was:899,badge:"44% OFF",rating:"4.0",stars:"★★★★☆",stock:true,color:"#fffbeb",icon:"cable"},
+ {id:8,name:"Mechanical Keyboard",cat:"Gaming",price:12999,was:15999,badge:"19% OFF",rating:"4.8",stars:"★★★★★★",stock:true,color:"#fef2f2",icon:"keyboard",clipped:true}
+];
+var cart=[];var couponCount=0;var wishCount=0;var inStockOnly=false;var currentPage=1;
+function money(n){return "Rs "+Number(n).toLocaleString("en-PK");}
+function iconSvg(type){
+ var s='fill="none" stroke="#4338ca" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';
+ if(type==="headphone")return '<svg viewBox="0 0 100 100"><path d="M20 68V52a30 30 0 0 1 60 0v16" '+s+'/><rect x="12" y="60" width="18" height="28" rx="7" fill="#4338ca"/><rect x="70" y="60" width="18" height="28" rx="7" fill="#4338ca"/></svg>';
+ if(type==="watch")return '<svg viewBox="0 0 100 100"><rect x="32" y="24" width="36" height="52" rx="12" '+s+'/><path d="M42 24l3-14h10l3 14M42 76l3 14h10l3-14" '+s+'/><path d="M50 42v10l8 5" '+s+'/></svg>';
+ if(type==="speaker")return '<svg viewBox="0 0 100 100"><rect x="28" y="16" width="44" height="68" rx="12" '+s+'/><circle cx="50" cy="58" r="13" '+s+'/><circle cx="50" cy="34" r="5" fill="#4338ca"/></svg>';
+ if(type==="phone")return '<svg viewBox="0 0 100 100"><rect x="32" y="12" width="36" height="76" rx="10" '+s+'/><path d="M44 78h12" '+s+'/></svg>';
+ if(type==="bag")return '<svg viewBox="0 0 100 100"><rect x="16" y="32" width="68" height="48" rx="10" '+s+'/><path d="M36 32v-8a14 14 0 0 1 28 0v8M16 52h68" '+s+'/></svg>';
+ if(type==="cable")return '<svg viewBox="0 0 100 100"><path d="M28 18v28a22 22 0 0 0 44 0V30" '+s+'/><rect x="20" y="10" width="16" height="14" rx="3" fill="#4338ca"/><rect x="64" y="22" width="16" height="14" rx="3" fill="#f59e0b"/></svg>';
+ if(type==="keyboard")return '<svg viewBox="0 0 100 100"><rect x="10" y="30" width="80" height="42" rx="9" '+s+'/><path d="M22 44h8M38 44h8M54 44h8M70 44h8M28 60h44" '+s+'/></svg>';
+ return "";
+}
+function toast(text){var t=document.getElementById("toast");t.textContent=text;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},2600);}
+function showMsg(id,text,type){var m=document.getElementById(id);m.textContent=text;m.className="msg show "+type;}
+function renderProducts(){
+ var q=document.getElementById("search").value;
+ var cat=document.getElementById("category").value;
+ var sort=document.getElementById("sort").value;
+ var list=products.filter(function(p){
+   if(cat!=="all"&&p.cat!==cat)return false;
+   if(q&&p.name.indexOf(q)===-1)return false; /* BUG: case-sensitive search */
+   return true; /* BUG: In Stock Only filter does nothing */
+ });
+ if(sort==="price-low")list.sort(function(a,b){return b.price-a.price;}); /* BUG: reversed */
+ if(sort==="price-high")list.sort(function(a,b){return a.price-b.price;}); /* BUG: reversed */
+ if(sort==="name-az")list.sort(function(a,b){return b.name.localeCompare(a.name);}); /* BUG: Z to A */
+ var grid=document.getElementById("productGrid");
+ if(!list.length){grid.innerHTML='<div class="empty"><b>No product found.</b><br>Try diffrent spelling or clear the search.</div>';return;}
+ grid.innerHTML=list.map(function(p){
+  var thumb=p.icon==="broken"
+    ?'<div class="broken"><div>✕<br>Image not found<br><small>mouse-final-v2-FINAL.png</small></div></div>'
+    :iconSvg(p.icon);
+  var priceText=p.currency?("$"+p.price):money(p.price);
+  var wasText=p.currency?("$"+p.was):money(p.was);
+  return '<article class="product">'
+   +'<div class="thumb" style="background:'+p.color+'"><span class="sale-badge'+(p.overlap?" overlap":"")+'">'+p.badge+'</span>'
+   +'<button class="heart" type="button" data-wish="'+p.id+'" aria-label="Add '+p.name+' to wishlist">♡</button>'+thumb+'</div>'
+   +'<div class="p-body"><span class="p-cat">'+p.cat+'</span>'
+   +'<button class="p-name" type="button" data-detail="'+p.id+'">'+p.name+'</button>'
+   +'<div class="stars">'+p.stars+' <span>('+p.rating+')</span></div>'
+   +'<div class="price-row"><span class="price">'+priceText+'</span><span class="was">'+wasText+'</span></div>'
+   +'<div class="stock'+(p.stock?"":" out")+'">'+(p.stock?"In Stock":"Out of Stock")+'</div>'
+   +'<div class="p-actions"><button class="btn small'+(p.clipped?" clipped":"")+'" type="button" data-add="'+p.id+'">Add to Cart</button>'
+   +'<button class="btn ghost small" type="button" data-detail="'+p.id+'">View</button></div>'
+   +'</div></article>';
+ }).join("");
+}
+function cartQty(){return cart.reduce(function(s,i){return s+i.qty;},0);}
+function renderCart(){
+ var badge=document.getElementById("cartBadge");
+ var q=cartQty();
+ badge.textContent=q>0?(q-1):0; /* BUG: badge is always one less */
+ var box=document.getElementById("cartItems");
+ if(!cart.length){box.innerHTML='<p class="sub">Your cart is empty.</p>';}
+ else{
+  box.innerHTML=cart.map(function(item,idx){
+   var p=products.filter(function(x){return x.id===item.id;})[0];
+   return '<div class="cart-row"><div><b>'+p.name+'</b><br><span class="sub">'+money(p.price)+' each</span></div>'
+    +'<div class="qty"><button type="button" data-dec="'+idx+'" aria-label="Decrease quantity">−</button><b>'+item.qty+'</b><button type="button" data-inc="'+idx+'" aria-label="Increase quantity">+</button></div>'
+    +'<button class="remove" type="button" data-remove="'+idx+'">Remove</button></div>';
+  }).join("");
+ }
+ var subtotal=cart.reduce(function(s,item){
+   var p=products.filter(function(x){return x.id===item.id;})[0];
+   return s+p.price*item.qty;
+ },0);
+ var discount=Math.round(subtotal*couponCount*0.10); /* BUG: coupon stacks */
+ var delivery=cart.length?250:0; /* BUG: free delivery never applied */
+ document.getElementById("subTotal").textContent=money(subtotal);
+ document.getElementById("discountTotal").textContent="- "+money(discount);
+ document.getElementById("deliveryTotal").textContent=money(delivery);
+ document.getElementById("grandTotal").textContent=money(subtotal-discount+delivery);
+}
+function addToCart(id){
+ var existing=cart.filter(function(i){return i.id===id;})[0];
+ var addQty=(id===1)?2:1; /* BUG: headphones add 2 */
+ if(existing)existing.qty+=addQty;else cart.push({id:id,qty:addQty});
+ renderCart();toast("Added to cartt successfully!");
+}
+document.getElementById("productGrid").addEventListener("click",function(e){
+ var add=e.target.closest("[data-add]");var wish=e.target.closest("[data-wish]");var detail=e.target.closest("[data-detail]");
+ if(add){addToCart(Number(add.getAttribute("data-add")));return;}
+ if(wish){wishCount++;document.getElementById("wishCount").textContent=wishCount;wish.classList.add("active");wish.textContent="♥";toast("Added to wishlist ("+wishCount+")");return;} /* BUG: never untoggles */
+ if(detail){
+   var p=products.filter(function(x){return x.id===Number(detail.getAttribute("data-detail"));})[0];
+   var price=p.detailPrice?money(p.detailPrice):(p.currency?"$"+p.price:money(p.price));
+   document.getElementById("modalTitle").textContent=p.name;
+   document.getElementById("modalBody").innerHTML='<p style="font-size:26px;font-weight:900;color:var(--ink);margin:4px 0">'+price+'</p>'
+     +'<p>Category: '+p.cat+'<br>Rating: '+p.rating+' / 5<br>Stock: '+(p.stock?"Available":"Out of Stock")+'<br>Estimated delivery: <b>12 January 2020</b></p>'
+     +'<button class="btn" type="button" onclick="addToCart('+p.id+');closeModal()">Add to Cart</button>';
+   document.getElementById("modalBack").classList.add("show");
+ }
+});
+function closeModal(){document.getElementById("modalBack").classList.remove("show");}
+document.getElementById("modalClose").addEventListener("click",closeModal);
+document.getElementById("modalBack").addEventListener("click",function(e){if(e.target===this)closeModal();});
+document.querySelectorAll("[data-404]").forEach(function(b){
+ b.addEventListener("click",function(){
+   document.getElementById("modalTitle").textContent="404 — Page Not Found";
+   document.getElementById("modalBody").innerHTML="<p>The page <b>"+b.getAttribute("data-404")+"</b> could not be found on this server.</p>";
+   document.getElementById("modalBack").classList.add("show");
+ });
+});
+["search","category","sort"].forEach(function(id){document.getElementById(id).addEventListener("input",renderProducts);document.getElementById(id).addEventListener("change",renderProducts);});
+document.getElementById("stockToggle").addEventListener("click",function(){
+ inStockOnly=!inStockOnly;this.textContent="In Stock Only: "+(inStockOnly?"ON":"OFF");this.setAttribute("aria-pressed",inStockOnly);renderProducts();
+});
+document.querySelectorAll("[data-page]").forEach(function(b){
+ b.addEventListener("click",function(){
+   currentPage=Number(b.getAttribute("data-page"));
+   document.querySelectorAll("[data-page]").forEach(function(x){x.classList.toggle("active",x===b);});
+   document.getElementById("pageInfo").textContent="Page "+currentPage+" of 2";
+   renderProducts(); /* BUG: page 2 shows same products */
+ });
+});
+document.getElementById("nextPage").addEventListener("click",function(){
+ currentPage=1; /* BUG: Next goes back to page 1 */
+ document.querySelectorAll("[data-page]").forEach(function(x){x.classList.toggle("active",x.getAttribute("data-page")==="1");});
+ document.getElementById("pageInfo").textContent="Page 1 of 2";renderProducts();
+});
+document.getElementById("cartItems").addEventListener("click",function(e){
+ var inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),rem=e.target.closest("[data-remove]");
+ if(inc)cart[Number(inc.getAttribute("data-inc"))].qty++;
+ if(dec)cart[Number(dec.getAttribute("data-dec"))].qty--; /* BUG: goes negative */
+ if(rem)cart.pop(); /* BUG: removes last item, not clicked one */
+ if(inc||dec||rem)renderCart();
+});
+document.getElementById("applyCoupon").addEventListener("click",function(){
+ var code=document.getElementById("coupon").value.trim();
+ if(code==="SAVE10"){couponCount++;renderCart();showMsg("couponMsg","Coupon applied! Total discount now "+(couponCount*10)+"%.","success");}
+ else showMsg("couponMsg","Invalid coupon code.","error");
+});
+document.getElementById("loginForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ showMsg("loginMsg","Welcome, undefined! You are logged in succesfully.","success"); /* BUG: empty login works */
+});
+document.getElementById("signupForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ showMsg("signupMsg","Account created succesfully! Welcome to ShopKart.","success"); /* BUG: no validation at all */
+});
+document.getElementById("checkoutForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ showMsg("orderMsg","Thank you, Ahmed! Your order ORD-1001 is confirmed. Total: Rs 0. Delivery expected yesterday.","success"); /* BUG: wrong name, total, date, duplicate ID */
+});
+document.getElementById("contactForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ showMsg("contactMsg","Message sent! We will reply to Ahmed within 24 hours.","success"); /* BUG: empty form + wrong name */
+});
+document.getElementById("wishlistBtn").addEventListener("click",function(){toast("Wishlist items: "+wishCount);});
+document.getElementById("copyTemplate").addEventListener("click",function(){
+ var text=document.getElementById("templateText").textContent;
+ function done(){showMsg("copyMsg","Bug report format copy ho gaya. Apni assignment file mein paste kar lo.","success");}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(done);}
+ else{var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(err){}ta.remove();done();}
+});
+
+var bugs=[
+["BUG-01","Critical","Login / Security","Password field shows plain text","Login form mein password type karo.","Password dots (•••) mein hidden ho.","Password saaf parha ja sakta hai."],
+["BUG-02","Critical","Login","Empty login succeeds","Email aur password khali chhor kar Login dabao.","Validation error aye.","“Welcome, undefined!” ke saath login ho jata hai."],
+["BUG-03","High","Signup","Confirm password mismatch accepted","Password aur Confirm Password alag likh kar Sign Up karo.","“Passwords do not match” error aye.","Account phir bhi ban jata hai."],
+["BUG-04","High","Signup / Validation","Invalid email, phone aur age accepted","Email mein “abc”, phone mein letters, age mein -5 ya 999 likho.","Har field par validation error aye.","Account successfully ban jata hai."],
+["BUG-05","Medium","Search","Search is case-sensitive","Search mein “headphones” likho, phir “Headphones” likho.","Dono par product mile.","Chhoti spelling par “No product found”, bari par milta hai."],
+["BUG-06","Medium","Sorting","Price sorting is reversed","Sort by “Price: Low to High” select karo.","Sab se sasta pehle aye.","Sab se mehenga pehle ata hai (High to Low bhi ulta hai, Name A–Z bhi Z–A hai)."],
+["BUG-07","Medium","Filter","In Stock Only filter does not work","“In Stock Only” ON karo.","Out of Stock speaker gayab ho jaye.","Speaker phir bhi dikhta hai."],
+["BUG-08","High","Product / Cart","Out-of-stock product can be ordered","Bluetooth Speaker (Out of Stock) ko Add to Cart karo.","Button disabled ho / error aye.","Cart mein add ho jata hai."],
+["BUG-09","Medium","Cart","Headphones add quantity 2","Wireless Headphones ek dafa Add to Cart karo.","Quantity 1 ho.","Quantity 2 ho jati hai."],
+["BUG-10","Medium","Cart / UI","Cart badge count is wrong","Koi ek product cart mein add karo aur badge dekho.","Badge par 1 aye.","Badge 0 dikhata hai — hamesha asal quantity se 1 kam."],
+["BUG-11","High","Cart","Remove deletes the wrong item","2–3 products add karo, pehle wale ka Remove dabao.","Wohi item remove ho.","Aakhri item remove ho jata hai."],
+["BUG-12","High","Cart","Quantity goes to zero and negative","Cart mein quantity minus karte jao.","Quantity 1 se neeche na jaye.","0 aur -1, -2 ho jati hai, total bhi negative ho sakta hai."],
+["BUG-13","High","Cart / Pricing","Free delivery is still charged","Rs 5,000 se zyada ka cart banao (banner: free delivery).","Delivery Rs 0 ho.","Delivery Rs 250 phir bhi lagti hai."],
+["BUG-14","High","Coupon","Coupon SAVE10 stacks repeatedly","SAVE10 likh kar Apply baar baar dabao.","Discount sirf ek dafa 10% lage.","Har click par aur 10% — 20%, 30%... hota jata hai."],
+["BUG-15","Medium","Product / Pricing","Wrong discount percentage","Headphones dekho: Rs 4,999, was Rs 7,999, badge 50% OFF.","Discount taqreeban 38% likha ho.","Badge 50% OFF kehta hai jo ghalat hai."],
+["BUG-16","High","Product Detail","Price mismatch listing vs detail","Phone Case ki listing price (Rs 999) aur View/detail price dekho.","Dono jagah ek price ho.","Detail mein Rs 1,499 hai."],
+["BUG-17","Low","Product / UI","Rating stars do not match rating","Smart Watch (2.3 rating) aur Keyboard ke stars dekho.","2.3 par ~2 stars, zyada se zyada 5 stars.","Watch par 5 stars hain, Keyboard par 6 stars hain."],
+["BUG-18","Medium","Product / UI","Broken product image","Gaming Mouse ki image dekho.","Product ki photo dikhe.","“Image not found” broken image dikhti hai."],
+["BUG-19","Medium","Product / Pricing","Currency mismatch","Laptop Bag ki price dekho aur cart mein add karo.","Sab prices Rs mein hon.","Bag $45 hai, cart mein Rs 45 gin liya jata hai."],
+["BUG-20","Critical","Checkout","Order placed with empty cart","Cart khali rakho aur Place Order dabao.","“Cart is empty” error aye.","Order confirm ho jata hai."],
+["BUG-21","Critical","Checkout / Payment","Invalid card and past expiry accepted","Card mein letters, expiry mein 01/20, CVV khali likh kar order karo.","Payment validation error aye.","Order phir bhi confirm ho jata hai."],
+["BUG-22","High","Checkout","Wrong confirmation details","Apna naam likh kar order place karo, do dafa karo.","Apna naam, sahi total, naya order number aye.","Har dafa “Thank you, Ahmed”, Total Rs 0, Order ORD-1001, delivery “yesterday”."],
+["BUG-23","Medium","Navigation","Broken footer / nav links","About Us, Privacy Policy aur Terms par click karo.","Sahi pages khulen.","About/Privacy 404 dete hain, Terms kahin nahi jata."],
+["BUG-24","Low","Content","Spelling mistakes","Hero aur features parho.","Welcome, Delivery, Guarantee, Support.","“Welcom”, “Delivry”, “Guarentee”, “Suport”, “succesfully” likha hai."],
+["BUG-25","Low","Content / Footer","Outdated copyright and delivery date","Footer aur product detail ki date dekho.","Current year aur future delivery date ho.","© 2020 hai, delivery “Yesterday” / 12 Jan 2020 hai."],
+["BUG-26","Medium","UI / Accessibility","Overlapping, clipped and low-contrast UI","Smart Watch ka SALE badge, Keyboard ka button, hero ka offer text dekho.","Sab text saaf parha jaye.","Badge price ko dhakta hai, button “Add to Ca” par kata hai, offer text halka peela safed par hai."],
+["BUG-27","Medium","Pagination","Page 2 and Next are broken","Page 2 par click karo, phir Next dabao.","Page 2 par naye products, Next aage le jaye.","Page 2 par wohi products hain, Next wapas Page 1 par le jata hai."],
+["BUG-28","Medium","Wishlist","Wishlist heart never untoggles","Ek hi product ka dil (♡) baar baar dabao.","Dusri dafa wishlist se hat jaye.","Count har dafa barhta jata hai, kabhi kam nahi hota."],
+["BUG-29","Medium","Contact Form","Empty contact form succeeds with wrong name","Contact form khali submit karo.","Validation error aye.","“We will reply to Ahmed” success message ata hai."],
+["BUG-30","Low","Navigation","Deals link goes to wrong section","Upar menu mein Deals par click karo.","Deals section khule.","Page Contact form par chala jata hai."]
+];
+document.getElementById("bugList").innerHTML=bugs.map(function(b){
+ return '<article class="bug"><div class="bug-top"><span class="bug-id">'+b[0]+'</span><span class="sev '+b[1].toLowerCase()+'">'+b[1]+'</span><span class="sub" style="margin:0;font-size:13px">'+b[2]+'</span></div>'
+ +'<h4>'+b[3]+'</h4><p><b>Steps:</b> '+b[4]+'</p><p><b>Expected:</b> '+b[5]+'</p><p><b>Actual:</b> '+b[6]+'</p></article>';
+}).join("");
+document.getElementById("toggleAnswer").addEventListener("click",function(){
+ var a=document.getElementById("answerKey");a.classList.toggle("show");
+ if(a.classList.contains("show"))a.scrollIntoView({behavior:"smooth"});
+});
+renderProducts();renderCart();
+</script>
+</body>
+</html>
